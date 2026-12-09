@@ -62,7 +62,7 @@ Pré-requisitos para desenvolvimento: Node 22+, pnpm 10, Rust (stable). No Windo
 
 ## Conteúdo e direitos autorais
 
-O app inclui somente conteúdo do **SRD 5.1 e do SRD 5.2.1** (CC-BY-4.0, Wizards of the Coast); a atribuição completa está em `packages/content-srd/src/index.ts` (`SRD_ATTRIBUTION`). Outros conteúdos só entram pela importação local de PDFs do próprio usuário, que nunca é redistribuída; o app não acompanha nenhum livro e não indica onde obter um. PDFs de livros nunca são versionados neste repositório.
+O app inclui somente conteúdo do **SRD 5.1 e do SRD 5.2.1** (CC-BY-4.0, Wizards of the Coast); a atribuição completa está em `packages/content-srd/src/index.ts` (`SRD_ATTRIBUTION`). O usuário pode importar no próprio computador conteúdo extra em PDF, como homebrew ou material de terceiros; nada disso é distribuído com o app.
 
 Os ícones dos visuais temáticos são do [game-icons.net](https://game-icons.net) (CC BY 3.0).
 
