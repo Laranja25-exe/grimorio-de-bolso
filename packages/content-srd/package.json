@@ -1,0 +1,16 @@
+{
+  "name": "@dnd/content-srd",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Conteúdo do SRD 5.1 (2014) e SRD 5.2.1 (2024), CC-BY-4.0, com nomes em pt-BR.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dnd/content-schema": "workspace:*"
+  }
+}

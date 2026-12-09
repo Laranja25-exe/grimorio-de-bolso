@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissões mínimas da janela principal. Cada nova permissão precisa de justificativa (arquitetura §7). Os comandos do próprio app (perfis, personagens) são liberados por padrão pelo Tauri; plugins exigem permissão explícita. dialog:allow-open: escolher a imagem do retrato (somente abrir; o Rust valida e copia). dialog:allow-save: escolher onde salvar a ficha exportada.",
+  "windows": ["main"],
+  "permissions": ["core:default", "log:default", "dialog:allow-open", "dialog:allow-save"]
+}

@@ -1,0 +1,13 @@
+# ADR-001 — Decisões iniciais de escopo
+
+Data: 15/11/2026 · Status: **Aceito** (as respostas do usuário à Etapa 1)
+
+| #    | Ponto                   | Decisão                                                                                                                                                                                                                                         |
+| ---- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-01 | Conteúdo embutido       | Só o SRD 5.1 (2014) e o SRD 5.2 (2024), sob CC-BY-4.0. O resto entra pela importação local de PDFs, sem redistribuição.                                                                                                                         |
+| D-02 | Livros de regras        | Usados só como referência para conferir regras. Nenhum texto protegido vai para o código, a documentação ou os testes; os testes guardam apenas valores e regras conferidas.                                                                    |
+| D-03 | Terminologia            | Usar "raça" na interface, nas duas edições. Internamente, IDs neutros em inglês (`race.elf`). O rótulo fica numa tabela de tradução, então dá para mudar depois sem migrar dados.                                                               |
+| D-04 | Validação de regras     | Modo **estrito**: violações de regra impedem a mudança. Overrides manuais e Homebrew continuam possíveis (exigência da seção 16), mas só por uma ação explícita, ficam marcados como "Ajuste manual" e trazem aviso.                            |
+| D-05 | Inteligência artificial | Fica para depois da 1.0. A arquitetura reserva o ponto de integração (a IA lê e propõe, o motor aplica), mas nada de IA será implementado antes.                                                                                                |
+| D-06 | Sistema operacional     | Windows 10 (64 bits) como alvo mínimo, com Windows 11 também suportado.                                                                                                                                                                         |
+| D-07 | Perfil do usuário       | O usuário não tem experiência com TypeScript, Rust ou C#. Isso significa: (a) priorizar uma stack em que a IA escreva e teste com segurança; (b) não exigir que o usuário instale um ambiente de compilação; (c) entregar instaladores prontos. |

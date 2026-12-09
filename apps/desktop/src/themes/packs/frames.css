@@ -1,0 +1,301 @@
+/*
+ * Bordas dos painéis da ficha temática (quadro "Borda C1 em cada tema"). A linha é desenhada por
+ * `PanelFrame` (frame.tsx); aqui só tiramos a borda antiga e posicionamos as peças.
+ */
+:root[data-theme] .pn {
+  border-color: transparent;
+  border-width: 0;
+  border-radius: 3px;
+  overflow: visible;
+}
+:root[data-theme] .pn.r1,
+:root[data-theme] .pn.r2 {
+  border-radius: 3px;
+}
+:root[data-theme] .pn::after {
+  display: none;
+}
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.fx-edge {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+}
+.fx-t,
+.fx-b {
+  left: 0;
+  right: 0;
+  height: var(--fx-h);
+}
+.fx-t {
+  top: calc(var(--fx-h) / -2);
+}
+.fx-b {
+  bottom: calc(var(--fx-h) / -2);
+}
+.fx-l,
+.fx-r {
+  top: 0;
+  bottom: 0;
+  width: var(--fx-h);
+}
+.fx-l {
+  left: calc(var(--fx-h) / -2);
+}
+.fx-r {
+  right: calc(var(--fx-h) / -2);
+}
+.fx-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fx-track svg {
+  display: block;
+}
+.fx-t .fx-track,
+.fx-b .fx-track {
+  width: calc(100% + var(--fx-t));
+}
+.fx-l .fx-track,
+.fx-r .fx-track {
+  height: calc(100% + var(--fx-t));
+}
+.fx-mv-h {
+  animation: fx-mv-h linear infinite;
+}
+.fx-mv-v {
+  animation: fx-mv-v linear infinite;
+}
+.fx-rev {
+  animation-direction: reverse;
+}
+@keyframes fx-mv-h {
+  to {
+    transform: translateX(calc(var(--fx-t) * -1));
+  }
+}
+@keyframes fx-mv-v {
+  to {
+    transform: translateY(calc(var(--fx-t) * -1));
+  }
+}
+.fx-cn {
+  position: absolute;
+  display: block;
+  line-height: 0;
+  z-index: 2;
+}
+.fx-tl {
+  left: 0;
+  top: 0;
+}
+.fx-tr {
+  left: 100%;
+  top: 0;
+}
+.fx-bl {
+  left: 0;
+  top: 100%;
+}
+.fx-br {
+  left: 100%;
+  top: 100%;
+}
+.fx-mid {
+  position: absolute;
+  left: 50%;
+  display: block;
+  line-height: 0;
+  z-index: 2;
+}
+/* Peças animadas (mesmas classes do quadro de design). */
+.fx .spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-spin 18s linear infinite;
+}
+@keyframes fx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fx .rn {
+  opacity: 0.45;
+  animation: fx-rune 3s ease-in-out infinite;
+}
+@keyframes fx-rune {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  40% {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px #8fa8ff);
+  }
+}
+.fx .sway {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: fx-sway 4s ease-in-out infinite;
+}
+@keyframes fx-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.fx .spark {
+  opacity: 0;
+  animation: fx-spark 1.8s ease-out infinite;
+}
+@keyframes fx-spark {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(3px, -16px);
+    opacity: 0;
+  }
+}
+.fx .fireglow {
+  animation: fx-fire 1.6s ease-in-out infinite alternate;
+}
+@keyframes fx-fire {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px #ff7a2a);
+  }
+}
+.fx .tongue,
+.fx .flame2 {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fx-flame 1.2s ease-in-out infinite alternate;
+}
+@keyframes fx-flame {
+  from {
+    transform: scaleY(0.9) skewX(-3deg);
+  }
+  to {
+    transform: scaleY(1.1) skewX(3deg);
+  }
+}
+.fx .eye {
+  animation: fx-eye 3s ease-in-out infinite;
+}
+@keyframes fx-eye {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px #7fe0a0);
+  }
+}
+.fx .blink {
+  animation: fx-blink 4s infinite;
+}
+@keyframes fx-blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+.fx .look {
+  animation: fx-look 6s ease-in-out infinite;
+}
+@keyframes fx-look {
+  0%,
+  30% {
+    transform: translateX(0);
+  }
+  40%,
+  60% {
+    transform: translateX(-1.2px);
+  }
+  70%,
+  90% {
+    transform: translateX(1.2px);
+  }
+}
+.fx .tent {
+  animation: fx-tent 1.8s ease-in-out infinite alternate;
+}
+@keyframes fx-tent {
+  from {
+    transform: translateX(-0.6px);
+  }
+  to {
+    transform: translateX(0.6px);
+  }
+}
+:root[data-motion="reduce"] .fx *,
+:root[data-motion="reduce"] .fx-track {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="show"]) .fx *,
+  :root:not([data-motion="show"]) .fx-track {
+    animation: none !important;
+  }
+}
+/* Espaço entre painéis: as bordas e os cantos de dois painéis vizinhos não se encostam. */
+:root[data-theme] .tk .pn,
+:root[data-theme] .tk-page > .pn {
+  margin: 7px;
+}
+.fx-cn > svg {
+  width: 28px;
+  height: 28px;
+}
+:root[data-theme="bosque"] .fx-cn > svg {
+  width: 40px;
+  height: 40px;
+}
+/* Engrenagens da Forja girando devagar. */
+:root[data-theme="forja"] .fx-cn > svg > g:first-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-spin 14s linear infinite;
+}
+:root[data-theme="forja"] .fx-tr > svg > g:first-child,
+:root[data-theme="forja"] .fx-bl > svg > g:first-child {
+  animation-direction: reverse;
+}
+
+/* Espaço para o enfeite de cima (a fornalha e as velas ficam em pé sobre a borda). */
+:root[data-theme="arcano"] .tk .pn.has-orn {
+  margin-top: 10px;
+}
+:root[data-theme="bosque"] .tk .pn.has-orn {
+  margin-top: 16px;
+}
+:root[data-theme="forja"] .tk .pn.has-orn,
+:root[data-theme="cripta"] .tk .pn.has-orn {
+  margin-top: 54px;
+}

@@ -1,0 +1,64 @@
+[package]
+name = "dnd-companion"
+version = "1.0.0"
+description = "D&D Companion — camada nativa (persistência, arquivos, criptografia). Sem regras de D&D."
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "dnd_companion_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl", "backup"] }
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
+log = "0.4"
+regex = "1"
+tauri-plugin-log = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+base64 = "0.22"
+sha2 = "0.10"
+minisign-verify = "0.2"
+# M32: chave de cada perfil — senha/PIN pelo Argon2id, dados pelo AES-256-GCM, memória zerada ao trancar.
+argon2 = "0.5"
+aes-gcm = "0.10"
+getrandom = "0.3"
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# M28: reconhecimento de texto do próprio Windows (Windows.Media.Ocr), sem aumentar o instalador.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "Storage_Streams",
+  "Win32_System_WinRT",
+  # M32: proteção da chave do perfil presa à conta do Windows (DPAPI).
+  "Win32_Foundation",
+  "Win32_Security_Cryptography",
+  # B-24: tela "Preparando…" da primeira abertura, desenhada pelo próprio Windows.
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_WindowsAndMessaging",
+] }
+windows-future = "0.3"

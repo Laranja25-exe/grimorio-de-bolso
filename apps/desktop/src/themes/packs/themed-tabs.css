@@ -1,0 +1,1850 @@
+/*
+ * Ficha temática: abas Combate, Magias, Inventário, Características e História montadas com as
+ * mesmas peças da aba Principal (Panel com galhos, SectionHead, tábuas, etiquetas de folha).
+ * Geometria e cores do Bosque; o modo claro está no fim.
+ */
+
+.tk-cols {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+.tk-cols-combat {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+.tk-cols > .pn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 18px;
+  min-width: 0;
+}
+.tk-alert {
+  margin: 0;
+  padding: 4px 0 4px 10px;
+  border-left: 3px solid #ff8a96;
+  color: #ffc2cb;
+  font-size: 14px;
+}
+.tk-small {
+  margin: 0;
+  font-size: 14px;
+}
+.tk-add {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.tk-plank-m {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.tk-plank-m:disabled,
+.tk-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─────────── Tábuas de arma ─────────── */
+
+.tk-weapons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tk-weapon {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 6px 18px 6px 18px;
+  border: 1px solid var(--tk-plank-line);
+  color: #f6ead2;
+  background: var(--tk-plank-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.tk-weapon[data-outcome="crit"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.22),
+    0 0 0 2px var(--tk-gold),
+    0 0 16px rgba(var(--tk-gold-rgb), 0.55);
+}
+.tk-weapon[data-outcome="fumble"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.22),
+    0 0 0 2px #ff8a7a;
+}
+.tk-weapon-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tk-weapon-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tk-weapon-name strong {
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--tk-plank-ink) !important;
+}
+.tk-mastery {
+  padding: 0 8px;
+  border-radius: 2px 9px 2px 9px;
+  background: #2c1c0e;
+  border: 1px solid var(--tk-bronze);
+  color: #f6e6bf;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: help;
+}
+.tk-manual {
+  border-color: var(--tk-accent);
+  color: var(--tk-accent-pale);
+  cursor: default;
+}
+.tk-weapon-line {
+  font-size: 14px;
+  color: var(--tk-plank-soft);
+  font-style: italic;
+}
+.tk-weapon-note {
+  font-size: 13px;
+  color: var(--tk-accent-pale);
+}
+.tk-weapon-note.crit {
+  font-family: Cinzel, Georgia, serif;
+  color: #fff1b8;
+  letter-spacing: 0.04em;
+}
+.tk-weapon-note.bad {
+  color: #ffb0a0;
+}
+.tk-weapon-roll {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.tk-weapon-bonus {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--tk-gold-hi);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+.tk-weapon-bonus .explain-trigger {
+  border-bottom: 0;
+  color: inherit;
+}
+.tk-weapon-btns {
+  display: flex;
+  gap: 6px;
+}
+.tk-hit,
+.tk-dmg {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 3px 11px 3px 11px;
+  border: 1px solid var(--tk-gold-dim);
+  background: rgba(20, 12, 4, 0.45);
+  color: var(--tk-plank-ink);
+  font-family: var(--tk-font-name);
+  font-size: 13px;
+}
+.tk-hit:hover:not(:disabled),
+.tk-dmg:hover {
+  background: rgba(var(--tk-gold-rgb), 0.25);
+}
+.tk-hit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tk-dmg[data-crit="true"] {
+  border-color: var(--tk-gold-hi);
+  background: linear-gradient(90deg, #b8892a, var(--tk-gold), #b8892a);
+  color: #2a1c00;
+}
+.tk-weapon-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tk-mini {
+  width: 28px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(216, 181, 106, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+  color: #f6e6bf;
+  font-size: 12px;
+  padding: 0;
+}
+.tk-attacks .attack-form {
+  border-top: 1px solid var(--tk-line);
+  padding-top: 12px;
+}
+
+/* ─────────── Turno ─────────── */
+
+.tk-init {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 17px;
+}
+.tk-init-manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tk-init-manual label {
+  font-family: var(--tk-font-name);
+  font-size: 14px;
+  color: var(--tk-sub);
+  flex: 1 1 100%;
+}
+.tk-combat-round {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tk-combat-round strong {
+  font-size: 24px;
+  color: var(--tk-gold-hi);
+}
+.tk-chip-init {
+  border: 1px solid var(--tk-bronze);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px 14px 4px 14px;
+}
+.tk-turn {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.tk-token-turn {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 4px 14px 4px 14px;
+  border: 1px solid var(--tk-line);
+  background: linear-gradient(180deg, rgba(var(--tk-accent-rgb), 0.12), rgba(0, 0, 0, 0.25));
+  color: var(--tk-ink);
+  text-align: center;
+}
+.tk-token-turn span {
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--tk-soft);
+}
+.tk-token-turn strong {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--tk-accent-hi);
+  letter-spacing: 0.04em;
+}
+.tk-token-turn[data-used="true"] {
+  opacity: 0.6;
+  background: rgba(0, 0, 0, 0.3);
+}
+.tk-token-turn[data-used="true"] strong {
+  color: var(--tk-soft);
+}
+.tk-token-turn:disabled {
+  cursor: not-allowed;
+}
+.tk-next {
+  border-color: var(--tk-accent);
+}
+.tk-next strong {
+  font-size: 18px;
+}
+.tk-move {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+}
+.tk-move-label {
+  font-family: var(--tk-font-name);
+  color: var(--tk-sub);
+}
+.tk-track {
+  height: 12px;
+  border-radius: 6px;
+  background: #2a1c10;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.6),
+    0 0 0 1px var(--tk-wood-dark);
+  overflow: hidden;
+}
+.tk-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--tk-accent-dim), var(--tk-accent), var(--tk-accent-hi));
+  transition: width 0.3s ease;
+}
+.tk-move-left {
+  grid-column: 2;
+  font-size: 13px;
+}
+.tk-end {
+  align-self: flex-start;
+  min-height: 38px;
+  padding: 0 16px;
+}
+
+/* ─────────── Modo claro ─────────── */
+
+:root[data-theme="bosque"][data-mode="light"] .tk-token-turn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(200, 215, 170, 0.45));
+  border-color: #a8b493;
+  color: #1e2a16;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-token-turn span {
+  color: #4a5a3c;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-token-turn strong {
+  color: #2f5226;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-token-turn[data-used="true"] strong {
+  color: #6a7a5c;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-init-manual label,
+:root[data-theme="bosque"][data-mode="light"] .tk-move-label {
+  color: #5a3e18;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-combat-round strong {
+  color: #3a2716;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-alert {
+  color: #8a1f2c;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-attacks .attack-form {
+  border-color: #c3cbab;
+}
+@media (max-width: 1100px) {
+  .tk-cols-combat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Faixa de rolagem no topo das outras abas */
+.tk-roll-strip {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 12px 20px 14px !important;
+}
+.tk-roll-strip > .tk-mode {
+  grid-column: 2;
+  grid-row: 1;
+}
+.tk-roll-strip > .tk-roll-body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+.tk-roll-strip .tk-board {
+  margin: 6px 6px 4px;
+  width: calc(100% - 12px);
+}
+.tk-roll-strip .tk-result {
+  margin-top: 0;
+}
+.tk-roll-body {
+  display: contents;
+}
+
+/* ─────────── Magias ─────────── */
+
+.tk-cols-spells {
+  grid-template-columns: 400px minmax(0, 1fr);
+}
+.tk-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.tk-col > .pn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 18px;
+}
+.tk-cols-spells > .tk-catalog {
+  grid-column: 1 / -1;
+}
+.tk-cast-classes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tk-cast-name {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.tk-cast-name strong {
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 19px;
+}
+.tk-cast-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.tk-cast-stats .tk-stat {
+  width: auto;
+  height: 66px;
+}
+.tk-cast-stats .tk-stat strong {
+  font-size: 26px;
+}
+.tk-cast-stats .explain-trigger {
+  border-bottom: 0;
+}
+.tk-cast-counts {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+.tk-cast-counts li {
+  position: relative;
+  padding-left: 16px;
+}
+.tk-cast-counts li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 7px;
+  height: 9px;
+  background: var(--tk-accent);
+  clip-path: path("M3.5 0 C6 2.5 7 5 3.5 9 C0 5 1 2.5 3.5 0 Z");
+}
+.tk-conc {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 4px 16px 4px 16px;
+  border: 1px solid var(--tk-gold);
+  background: rgba(var(--tk-gold-rgb), 0.1);
+  color: var(--tk-gold-hi);
+  font-size: 14px;
+}
+.tk-casting .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--tk-line);
+  padding-top: 10px;
+}
+.tk-casting .field > label,
+.tk-subhead {
+  margin: 0;
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--tk-sub);
+}
+.tk-casting .field .note {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--tk-soft);
+}
+.tk-casting select,
+.tk-input,
+.tk-recovery .tk-stone {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px 14px 8px 14px;
+  border: 1px solid var(--tk-field-line);
+  background: rgba(var(--tk-shade-rgb), 0.55);
+  color: var(--tk-ink);
+  font: inherit;
+  font-size: 15px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.tk-recovery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tk-recovery .note {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--tk-soft);
+}
+.tk-recovery .dice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tk-circle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-circle + .tk-circle {
+  margin-top: 6px;
+}
+.tk-circle-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--tk-sub);
+}
+.tk-circle-head .soft {
+  font-family: "Alegreya", Georgia, serif;
+  font-size: 13px;
+}
+.tk-circle-head .ln {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tk-wood), rgba(var(--tk-wood-rgb), 0));
+}
+.tk-spell-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-spell-row {
+  padding: 7px 10px 7px 8px;
+  border-radius: 4px 20px 4px 20px;
+  border: 1px solid var(--tk-line);
+  background: linear-gradient(90deg, rgba(var(--tk-accent-rgb), 0.14), rgba(var(--tk-shade-rgb), 0.55) 45%);
+}
+.tk-spell-row[data-ready="false"] .tk-spell > svg {
+  opacity: 0.55;
+}
+.tk-spell-row > .cast-form,
+.tk-spell-row > .spell-details {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tk-line);
+}
+.tk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.tk-tags:empty {
+  display: none;
+}
+.tk-tag {
+  padding: 0 8px;
+  border-radius: 2px 9px 2px 9px;
+  border: 1px solid var(--tk-field-line);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--tk-accent-pale);
+  white-space: nowrap;
+}
+.tk-tag[data-kind="ready"] {
+  border-color: var(--tk-accent);
+  background: rgba(var(--tk-accent-rgb), 0.14);
+}
+.tk-tag[data-kind="idle"] {
+  color: var(--tk-soft);
+  border-style: dashed;
+}
+.tk-spell-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.tk-round {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--tk-bronze);
+  background: radial-gradient(circle at 35% 30%, var(--tk-ring-line), var(--tk-seal-bg));
+  color: #f6e6bf;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.tk-round:hover {
+  border-color: var(--tk-gold);
+}
+.tk-round [data-on="true"] {
+  color: var(--tk-gold);
+}
+.tk-round-bad {
+  color: #ffb0a0;
+  font-size: 12px;
+}
+.tk-en {
+  font-family: "Alegreya", Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+}
+.tk-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+}
+.tk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--tk-font-name);
+  font-size: 14px;
+  color: var(--tk-sub);
+}
+.tk-field-grow {
+  flex: 1 1 14rem;
+}
+.tk-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+}
+.tk-check {
+  border: 1px solid var(--tk-line);
+  border-radius: 4px 14px 4px 14px !important;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 14px !important;
+}
+.tk-check:has(input:checked) {
+  border-color: var(--tk-accent);
+  background: rgba(var(--tk-accent-rgb), 0.16);
+}
+.tk-catalog-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  max-height: 36rem;
+  overflow: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tk-wood-dark) transparent;
+}
+
+:root[data-theme="bosque"][data-mode="light"] .tk-spell-row {
+  border-color: #a8b493;
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.4), rgba(255, 255, 255, 0.55) 50%);
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-tag {
+  color: #2f5226;
+  border-color: #a8b493;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-tag[data-kind="idle"] {
+  color: #4a5a3c;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-circle-head,
+:root[data-theme="bosque"][data-mode="light"] .tk-field,
+:root[data-theme="bosque"][data-mode="light"] .tk-subhead,
+:root[data-theme="bosque"][data-mode="light"] .tk-casting .field > label {
+  color: #5a3e18;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-casting select,
+:root[data-theme="bosque"][data-mode="light"] .tk-input {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #a8b493;
+  color: #1e2a16;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-check {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: #a8b493;
+  color: #1e2a16;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-conc {
+  color: #5a3e08;
+  border-color: #9a7420;
+  background: rgba(240, 210, 122, 0.3);
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-casting .field .note,
+:root[data-theme="bosque"][data-mode="light"] .tk-recovery .note {
+  color: #4a5a3c;
+}
+@media (max-width: 1100px) {
+  .tk-cols-spells,
+  .tk-catalog-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─────────── Inventário ─────────── */
+
+.tk-cols-inv {
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+.tk-cols-inv > .tk-addpanel {
+  grid-column: 1 / -1;
+}
+.tk-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 4px 20px 4px 20px;
+  border: 1px solid var(--tk-line);
+  background: linear-gradient(90deg, rgba(var(--tk-accent-rgb), 0.14), rgba(var(--tk-shade-rgb), 0.55) 45%);
+}
+.tk-item[data-equipped="true"] {
+  border-color: var(--tk-accent);
+  background: linear-gradient(90deg, rgba(var(--tk-accent-rgb), 0.3), rgba(var(--tk-shade-rgb), 0.55) 55%);
+}
+.tk-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tk-item-text strong {
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 17px;
+}
+.tk-item-text .soft {
+  font-size: 13px;
+}
+.tk-item-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tk-qty {
+  width: 3.4rem;
+  min-height: 32px;
+  font-size: 15px;
+}
+.tk-equip[data-on="true"] {
+  filter: saturate(0.6) brightness(0.9);
+}
+.tk-round:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.tk-attune {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.tk-gems {
+  display: inline-flex;
+  gap: 4px;
+}
+.tk-track[data-over="true"] > span {
+  background: linear-gradient(90deg, #a8481a, #ff8a5a);
+}
+.tk-coin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-coin {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 6rem;
+  align-items: center;
+  gap: 10px;
+}
+.tk-coin label {
+  font-family: var(--tk-font-name);
+  color: var(--tk-sub);
+}
+.tk-coin .tk-stone-s {
+  width: 100%;
+}
+.tk-coins > .plank {
+  align-self: flex-end;
+}
+.tk-coins > .plank:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tk-catalog-inv {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tk-catalog-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 26rem;
+  overflow: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tk-wood-dark) transparent;
+}
+.tk-addpanel > details.catalog {
+  border-top: 1px solid var(--tk-line);
+  padding-top: 10px;
+}
+.tk-addpanel > details.catalog > summary {
+  cursor: pointer;
+  font-family: var(--tk-font-name);
+  font-size: 17px;
+  color: var(--tk-sub);
+}
+:root[data-theme] .tk-addpanel .attack-form .input,
+:root[data-theme] .tk-attacks .attack-form .input {
+  min-height: 34px;
+  border-radius: 8px 14px 8px 14px;
+  border: 1px solid var(--tk-field-line);
+  background: rgba(var(--tk-shade-rgb), 0.55);
+  color: var(--tk-ink);
+}
+
+:root[data-theme="bosque"][data-mode="light"] .tk-item {
+  border-color: #a8b493;
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.4), rgba(255, 255, 255, 0.55) 50%);
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-item[data-equipped="true"] {
+  border-color: #4f7a3c;
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.6), rgba(255, 255, 255, 0.6) 60%);
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-coin label,
+:root[data-theme="bosque"][data-mode="light"] .tk-addpanel > details.catalog > summary {
+  color: #5a3e18;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-addpanel .attack-form .input,
+:root[data-theme="bosque"][data-mode="light"] .tk-attacks .attack-form .input {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #a8b493;
+  color: #1e2a16;
+}
+@media (max-width: 1100px) {
+  .tk-cols-inv,
+  .tk-catalog-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─────────── Abas: base ─────────── */
+
+.tk > .tab-panel.tab-other {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 0;
+  padding-top: 0;
+}
+.tk > .tab-panel:is([hidden], :empty),
+.tk > [role="status"]:empty {
+  display: none;
+}
+
+/* ─────────── Características ─────────── */
+
+.tk-feat-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.tk-feat-cols .pn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 18px;
+}
+.tk-kind {
+  font-family: var(--tk-font-name);
+  font-size: 15px;
+  color: var(--tk-soft);
+  margin-right: 4px;
+}
+.tk-feats,
+.tk-sprouts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-feat {
+  padding: 7px 10px 8px 8px;
+  border-radius: 4px 20px 4px 20px;
+  border: 1px solid var(--tk-line);
+  background: linear-gradient(90deg, rgba(var(--tk-accent-rgb), 0.14), rgba(var(--tk-shade-rgb), 0.55) 45%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tk-feat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tk-feat-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tk-feat-level {
+  font-size: 12px;
+}
+.tk-feat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tk-feat-top > .sh {
+  flex: 1;
+}
+.tk-feat-head strong {
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 17px;
+}
+.tk-feat-lv {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 10px 2px 10px 2px;
+  background: var(--tk-accent-deep);
+  border: 1.5px solid var(--tk-accent);
+  color: var(--tk-accent-pale);
+}
+.tk-feat-lv small {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.tk-feat-lv span {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 800;
+  font-size: 15px;
+}
+.tk-feat-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--tk-soft);
+  white-space: nowrap;
+}
+.tk-feat-status[data-status="complete"] {
+  color: var(--tk-accent-hi);
+}
+.tk-feat-status[data-status="partial"] {
+  color: var(--tk-gold);
+}
+.tk-feat-choice {
+  margin: 0 0 0 56px;
+  font-size: 14px;
+}
+.tk-feat-choice > span {
+  color: var(--tk-soft);
+  font-style: italic;
+}
+.tk-feat .book-text,
+.tk-feat .mastery-editor,
+.tk-feat-btn {
+  margin-left: 56px;
+}
+.tk-feat-btn {
+  align-self: flex-start;
+}
+.tk-sprouts li {
+  position: relative;
+  padding: 6px 12px 6px 30px;
+  border-radius: 4px 20px 4px 20px;
+  border: 1px dashed var(--tk-accent-dim);
+  font-family: var(--tk-font-name);
+}
+.tk-sprouts li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 10px;
+  height: 13px;
+  margin-top: -6.5px;
+  background: var(--tk-accent-hi);
+  clip-path: path("M5 0 C9 4 10 7 5 13 C0 7 1 4 5 0 Z");
+}
+
+/* ─────────── Painéis que embrulham formulários (Homebrew, Talentos, História) ─────────── */
+
+.tk-wrap {
+  padding: 16px 22px 20px;
+}
+.tk-wrap > section,
+.tk-wrap > form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.tk-wrap .section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--tk-font-title);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--tk-head);
+}
+.tk-wrap .section-title::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 12px;
+  background: var(--tk-accent);
+  clip-path: path("M4.5 0 C8 3.5 9 7 4.5 12 C0 7 1 3.5 4.5 0 Z");
+}
+.tk-wrap .section-title::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  min-width: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--tk-wood), rgba(var(--tk-wood-rgb), 0));
+}
+.tk-wrap .mini-title {
+  margin: 14px 0 6px;
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--tk-sub);
+}
+.tk-wrap .note {
+  color: var(--tk-soft);
+  font-style: italic;
+}
+.tk-wrap details > summary {
+  cursor: pointer;
+  font-family: var(--tk-font-name);
+  font-size: 16px;
+  color: var(--tk-accent-hi);
+}
+.tk-wrap .homebrew-block + .homebrew-block {
+  border-top: 1px solid var(--tk-line);
+  margin-top: 10px;
+}
+:root[data-theme] .tk-wrap .input,
+:root[data-theme] .tk-wrap .textarea,
+:root[data-theme] .tk-wrap select {
+  border-radius: 8px 14px 8px 14px;
+  border: 1px solid var(--tk-field-line);
+  background: rgba(var(--tk-shade-rgb), 0.55);
+  color: var(--tk-ink);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.tk-wrap .field > label {
+  font-family: var(--tk-font-name);
+  font-size: 16px;
+  color: var(--tk-sub);
+}
+
+/* História: pergaminho com dois campos por linha */
+.tk-story > form.step-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+  max-width: none;
+}
+.tk-story
+  > form.step-body
+  > :is(.field:nth-child(3), .field:nth-last-child(2), .field:nth-last-child(3), .step-actions) {
+  grid-column: 1 / -1;
+}
+:root[data-theme] .tk-story .textarea {
+  min-height: 6.5rem;
+  background:
+    linear-gradient(transparent 27px, rgba(216, 181, 106, 0.12) 28px) 0 6px / 100% 28px,
+    rgba(var(--tk-shade-rgb), 0.55);
+  line-height: 28px;
+}
+
+:root[data-theme="bosque"][data-mode="light"] .tk-feat {
+  border-color: #a8b493;
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.4), rgba(255, 255, 255, 0.55) 50%);
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-feat-status,
+:root[data-theme="bosque"][data-mode="light"] .tk-kind,
+:root[data-theme="bosque"][data-mode="light"] .tk-feat-choice > span,
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap .note {
+  color: #4a5a3c;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-feat-status[data-status="complete"] {
+  color: #2f5226;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-feat-status[data-status="partial"] {
+  color: #7a5710;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap .section-title {
+  color: #1e2a16;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap .mini-title,
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap .field > label {
+  color: #5a3e18;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap details > summary {
+  color: #2f5226;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap .input,
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap .textarea,
+:root[data-theme="bosque"][data-mode="light"] .tk-wrap select {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #a8b493;
+  color: #1e2a16;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-story .textarea {
+  background:
+    linear-gradient(transparent 27px, rgba(122, 85, 52, 0.15) 28px) 0 6px / 100% 28px,
+    rgba(255, 255, 255, 0.8);
+}
+@media (max-width: 1100px) {
+  .tk-feat-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tk-story > form.step-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:root[data-theme] .tk-round {
+  color: #f6e6bf;
+}
+:root[data-theme] .tk-round [data-on="true"] {
+  color: var(--tk-gold);
+}
+:root[data-theme] .tk-round-bad {
+  color: #ffb0a0;
+}
+
+/* ─────────── Habilidades na aba Principal ─────────── */
+
+.tk-abils {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--tk-line);
+  padding-top: 10px;
+}
+.tk-abil-group {
+  border-left: 3px solid #a8802a;
+  border-radius: 2px 14px 14px 2px;
+  padding: 6px 8px 8px 10px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 70%);
+}
+.tk-abil-head {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.tk-abil-head strong {
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 17px;
+}
+.tk-abil-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tk-abil {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 4px 14px 4px 14px;
+  border: 1px solid var(--tk-wood-dark);
+  background: var(--tk-plank-bg);
+  color: var(--tk-plank-ink);
+  font-family: var(--tk-font-name);
+  font-size: 14px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+.tk-abil:hover {
+  filter: brightness(1.12);
+}
+.tk-abil-pop {
+  width: min(460px, 92vw);
+}
+.tk-abil-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tk-abil-pop-head > span {
+  display: flex;
+  flex-direction: column;
+}
+.tk-abil-pop-head strong {
+  font-family: var(--tk-font-name);
+  font-weight: 400;
+  font-size: 20px;
+}
+.tk-weapons-bare {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tk-weapons-bare .tk-weapon {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.tk-weapons-bare .gi {
+  width: 40px;
+  height: 40px;
+}
+.tk-weapons-bare .tk-weapon-bonus {
+  font-size: 22px;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-abils {
+  border-color: #c3cbab;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-abil-group {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent 70%);
+}
+.tk-weapons-bare .tk-weapon {
+  padding: 6px 8px 6px 6px;
+}
+.tk-weapons-bare .tk-weapon-name {
+  gap: 2px 6px;
+}
+.tk-weapons-bare .tk-weapon-name strong {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.tk-weapons-bare .tk-weapon-line {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-weapons-bare .tk-weapon-btns {
+  gap: 4px;
+}
+.tk-weapons-bare :is(.tk-hit, .tk-dmg) {
+  min-height: 24px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.tk-weapons-bare .tk-mastery {
+  flex: none;
+}
+
+/* ─────────── Aba Principal: sem vazios ─────────── */
+
+.tk-hp-foot {
+  margin-top: auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--tk-line);
+  padding-top: 10px;
+}
+.tk-hd,
+.tk-death-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.tk-hp-foot .tk-subhead {
+  font-size: 14px;
+  color: var(--tk-soft);
+}
+.tk-hd-dice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.tk-hd-dice svg path {
+  fill: none;
+  stroke: #8a6a4a;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+}
+.tk-hd-dice svg text {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 800;
+  font-size: 8px;
+  fill: #8a6a4a;
+}
+.tk-hd-dice svg[data-on="true"] path {
+  fill: #3b2a1c;
+  stroke: var(--tk-gold-dim);
+  stroke-dasharray: none;
+}
+.tk-hd-dice svg[data-on="true"] text {
+  fill: #f6e6bf;
+}
+.tk-death-leaves {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.7;
+}
+.tk-death-gap {
+  width: 12px;
+}
+
+.tk-roll .tk-history {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--tk-line);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+.tk-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tk-wood-dark) transparent;
+}
+.tk-history-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 4px 14px 4px 14px;
+  border: 1px solid var(--tk-line);
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+}
+.tk-history-total {
+  text-align: center;
+  font-size: 18px;
+  color: var(--tk-gold-hi);
+}
+.tk-history-list li[data-crit="true"] .tk-history-total {
+  color: var(--tk-gold);
+  text-shadow: 0 0 8px rgba(var(--tk-gold-rgb), 0.7);
+}
+.tk-history-list li[data-fumble="true"] .tk-history-total {
+  color: #ff9a8a;
+}
+.tk-history-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tk-history-time {
+  font-size: 12px;
+}
+
+.tk-skills {
+  min-height: 0;
+}
+.tk-skill-list {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none !important;
+}
+.tk-skill-divider {
+  margin: 6px 4px 2px;
+  font-family: var(--tk-font-name);
+  font-size: 13px;
+  color: var(--tk-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tk-skill-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tk-wood), rgba(var(--tk-wood-rgb), 0));
+}
+.tk-skill[data-prof="false"] {
+  opacity: 0.82;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-hp-foot,
+:root[data-theme="bosque"][data-mode="light"] .tk-roll .tk-history {
+  border-color: #c3cbab;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-history-list li {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: #c3cbab;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-history-total {
+  color: #3a2716;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-hp-foot .tk-subhead,
+:root[data-theme="bosque"][data-mode="light"] .tk-skill-divider {
+  color: #4a5a3c;
+}
+
+/* CA no painel de PV */
+.tk-armor {
+  flex: 1 0 auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid var(--tk-line);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.tk-armor > .tk-subhead {
+  text-align: center;
+  font-size: 14px;
+  color: var(--tk-soft);
+}
+.tk-armor-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tk-ca-big {
+  flex: none;
+}
+.tk-armor-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tk-armor-parts li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 22px;
+  border-radius: 4px 14px 4px 14px;
+  border: 1px solid var(--tk-line);
+  background: linear-gradient(90deg, rgba(var(--tk-accent-rgb), 0.16), rgba(var(--tk-shade-rgb), 0.5) 50%);
+  font-size: 13px;
+  line-height: 1.25;
+}
+.tk-armor-parts li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 7px;
+  height: 9px;
+  margin-top: -4.5px;
+  background: var(--tk-accent);
+  clip-path: path("M3.5 0 C6 2.5 7 5 3.5 9 C0 5 1 2.5 3.5 0 Z");
+}
+.tk-armor-parts li[data-kind="item"]::before {
+  background: var(--tk-gold-dim);
+}
+.tk-armor-parts li[data-kind="condition"]::before,
+.tk-armor-parts li[data-kind="manual"]::before {
+  background: #ff9a8a;
+}
+.tk-armor-parts strong {
+  font-size: 15px;
+  color: var(--tk-head);
+}
+.tk-armor-formula {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-armor {
+  border-color: #c3cbab;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-armor > .tk-subhead {
+  color: #4a5a3c;
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-armor-parts li {
+  border-color: #a8b493;
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.4), rgba(255, 255, 255, 0.55) 50%);
+}
+:root[data-theme="bosque"][data-mode="light"] .tk-armor-parts strong {
+  color: #1e2a16;
+}
+
+/* Talentos de magias (B-21) no painel de conjuração */
+.tk-casting .feat-spell-setup-item {
+  border: 1px solid var(--tk-line);
+  border-radius: 12px 4px 12px 4px;
+  background: rgba(var(--tk-shade-rgb, 0, 0, 0), 0.25);
+}
+.tk-casting .feat-spell-setup-item legend {
+  font-family: var(--tk-font-name, inherit);
+  color: var(--tk-head);
+}
+.tk-casting .feat-spell-setup-item .note {
+  color: var(--tk-soft);
+}
+
+/* Ataque de oportunidade, tipo de dano e defesas (0.5.7) */
+.tk-oa {
+  font-size: 12px;
+}
+.tk-dtype {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.tk-dtype select {
+  min-width: 9rem;
+}
+.defenses {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.defense-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.defense-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.defense-list .chip {
+  margin-left: 6px;
+}
+.defense-add {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+.defenses select,
+.tk-dtype select {
+  font: inherit;
+  font-size: 14px;
+}
+.defenses > button {
+  justify-self: start;
+}
+
+/* Fúria do Bárbaro (0.5.8) */
+.rage {
+  margin-top: 14px;
+  display: grid;
+  gap: 6px;
+}
+.rage > button,
+.rage-reckless > button {
+  justify-self: start;
+}
+.rage p {
+  margin: 0;
+}
+.rage[data-active="true"] .rage-status strong {
+  color: #e8705a;
+}
+.brutal-effects ul {
+  margin: 2px 0 4px;
+  padding-left: 18px;
+}
+
+/* Ações de classe (0.5.9) */
+.class-actions {
+  margin-top: 14px;
+  display: grid;
+  gap: 6px;
+}
+.class-action-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.class-action {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.class-action p {
+  margin: 2px 0 0;
+}
+
+/* Forma Selvagem (0.5.11) */
+.wild-shape {
+  margin-top: 14px;
+  display: grid;
+  gap: 6px;
+}
+.wild-shape p {
+  margin: 0;
+}
+.beast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.beast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+.beast-card {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+}
+.beast-card > button,
+.wild-known > button {
+  justify-self: start;
+}
+.wild-known {
+  display: grid;
+  gap: 4px;
+}
+.beast-traits {
+  margin: 4px 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+/* Trilha de formas (0.5.12) */
+.wild-trail {
+  list-style: none;
+  margin: 2px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 6px;
+}
+.wild-trail li {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 4px 8px;
+  display: grid;
+  font-size: 12px;
+  opacity: 0.55;
+}
+.wild-trail li[data-state="done"] {
+  opacity: 0.8;
+}
+.wild-trail li[data-state="now"] {
+  opacity: 1;
+  border-width: 2px;
+}
+.wild-trail em {
+  font-style: normal;
+  font-weight: 600;
+}
+.wild-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.wild-tabs button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+}
+.beast-later .beast-row {
+  opacity: 0.7;
+}
+.beast-more summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+.beast-more p {
+  margin: 2px 0 0;
+}
+.tk-feat-summary,
+.tk-feat .book-text-preview {
+  margin: 2px 0 0 56px;
+  font-size: 14px;
+  color: var(--tk-soft);
+}
+
+/* Aba Combate (era o modo de jogo): duas colunas, o turno à esquerda e o combate à direita. */
+.tk-combat-tab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .tk-combat-tab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tk-combat-tab > .tk-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.tk-cb-hp-num {
+  font-size: 22px;
+  white-space: nowrap;
+}
+.tk-cb-hp-num .soft {
+  font-size: 15px;
+}
+/* Testes de resistência (aba Combate): seis linhas, toque para rolar. */
+.tk-saves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.tk-save-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--tk-line, rgba(127, 127, 127, 0.4));
+  background: rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+.tk-save-row:hover {
+  background: rgba(var(--tk-accent-rgb, 143, 191, 106), 0.14);
+}
+.tk-save-row:focus-visible {
+  outline: 3px solid var(--focus, #f0d27a);
+  outline-offset: 2px;
+}
+.tk-save-name {
+  flex: 1;
+}
+.tk-saves li[data-prof="true"] .tk-save-name {
+  font-weight: 700;
+}
+.tk-save-die {
+  font-size: 13px;
+  opacity: 0.7;
+}
+/* Manobras: uma linha por manobra, com ícone, nome e o botão alinhado à direita. */
+.tk-maneuver-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tk-maneuver-list .maneuver {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--tk-line, rgba(127, 127, 127, 0.35));
+  background: rgba(0, 0, 0, 0.18);
+}
+.tk-maneuver-list .maneuver-name {
+  flex: 1;
+  font-size: 16px;
+}
+.tk-maneuver-list .tk-mini-plank {
+  min-height: 36px;
+  padding: 0 14px;
+  white-space: nowrap;
+}

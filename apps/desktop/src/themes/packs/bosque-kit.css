@@ -1,0 +1,470 @@
+/*
+ * Peças da ficha temática do Bosque, copiadas dos protótipos (canvas "BosqueDefinitivo"):
+ * painéis de casca (.pn), cabeçalhos de seção (.sh), tábuas (.plank), etiquetas de folha
+ * (.leaftag), selos (.chip), cartões de descanso (.rest) e cantos de galho (.cv).
+ * Raiz: .tk (cabeçalho e aba Principal da ficha temática).
+ */
+/* Paleta da ficha temática (layout.css e themed-tabs.css leem estas variáveis). */
+:root[data-theme="bosque"] {
+  --tk-ink: #eef0e2;
+  --tk-head: #f6f2dc;
+  --tk-soft: #b9c4a8;
+  --tk-sub: #e8dcb8;
+  --tk-line: #4a5a3c;
+  --tk-field-line: #5a6b48;
+  --tk-accent: #8fbf6a;
+  --tk-accent-rgb: 143, 191, 106;
+  --tk-accent-hi: #c8f5a0;
+  --tk-accent-pale: #d4ecb9;
+  --tk-accent-dim: #4f7a3c;
+  --tk-accent-deep: #2f4a26;
+  --tk-accent-ink: #122016;
+  --tk-bg-deep: #0e180f;
+  --tk-shade-rgb: 20, 32, 18;
+  --tk-gold: #f0d27a;
+  --tk-gold-rgb: 240, 210, 122;
+  --tk-gold-hi: #fff3c4;
+  --tk-gold-dim: #d8b56a;
+  --tk-wood: #7a5534;
+  --tk-wood-rgb: 122, 85, 52;
+  --tk-wood-dark: #6b4a2b;
+  --tk-bronze: #a8804f;
+  --tk-plank-bg:
+    linear-gradient(180deg, rgba(255, 225, 170, 0.1), transparent 45%),
+    repeating-linear-gradient(91deg, #4a3220 0 3px, #563b26 3px 8px, #4c3322 8px 13px, #5a3e28 13px 15px);
+  --tk-plank-ink: #fff3d8;
+  --tk-plank-soft: #e8d6b0;
+  --tk-plank-line: #24170c;
+  --tk-accent-2: #7fb05a;
+  --tk-accent-3: #5f8a4a;
+  --tk-leaf-vein: #2d4a2c;
+  --tk-leaf-dark: #2f5226;
+  --tk-wood-deep: #3a2716;
+  --tk-ring-bg: #3b2a1c;
+  --tk-ring-line: #5a4029;
+  --tk-seal-bg: #2a1d12;
+  --tk-off: #8a6a4a;
+  --tk-die-line: #3e2410;
+  --tk-die-text: #fff1d6;
+  --tk-liquid-hi: #f0b84a;
+  --tk-liquid-lo: #9c5d14;
+  --tk-liquid-glint: #ffe7a8;
+  --tk-liquid-top: #e8d27a;
+  --tk-font-title: "Uncial Antiqua", Georgia, serif;
+  --tk-font-name: "Fondamento", "Alegreya", Georgia, serif;
+  --tk-stone-bg: linear-gradient(180deg, #4a5246, #2a3028);
+  --tk-stone-line: #141812;
+  --tk-plaque-bg: #3b2614;
+  --tk-plaque-ink: #f6e6bf;
+  --tk-mod-ink: #2a170a;
+  --tk-mod-shadow: 0 1px 0 rgba(255, 236, 190, 0.55);
+  --tk-board-bg:
+    radial-gradient(ellipse at 50% 40%, rgba(190, 220, 120, 0.18), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.55)), #23361f;
+  --tk-board-ring: #4a3220;
+  --tk-board-ring-2: #7a5534;
+}
+
+:root[data-theme="bosque"] body {
+  background-color: #122016;
+  background-image:
+    linear-gradient(112deg, transparent 22%, rgba(255, 236, 170, 0.07) 27%, transparent 33%),
+    linear-gradient(106deg, transparent 48%, rgba(255, 236, 170, 0.05) 52%, transparent 58%),
+    linear-gradient(118deg, transparent 70%, rgba(255, 236, 170, 0.04) 73%, transparent 78%),
+    radial-gradient(ellipse at 18% -10%, rgba(190, 220, 120, 0.22), transparent 50%),
+    radial-gradient(ellipse at 50% 120%, rgba(5, 12, 6, 0.95), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(143, 191, 106, 0.06), transparent 25%);
+}
+:root[data-theme="bosque"] .pn {
+  position: relative;
+  isolation: isolate;
+  border: 6px solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(143, 191, 106, 0.13), transparent 60%) padding-box,
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.35), transparent 60%) padding-box,
+    repeating-linear-gradient(96deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 10px) padding-box,
+    linear-gradient(180deg, #21301f, #1a2718) padding-box,
+    repeating-linear-gradient(
+        101deg,
+        #4a3220 0 4px,
+        #5e4128 4px 7px,
+        #3a2716 7px 11px,
+        #6b4a2b 11px 13px,
+        #4f3622 13px 18px
+      )
+      border-box;
+  box-shadow:
+    inset 0 0 0 1px rgba(216, 181, 106, 0.28),
+    inset 0 2px 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 36px rgba(0, 0, 0, 0.38),
+    0 2px 0 #2a1c10,
+    0 16px 32px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="bosque"] .pn::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e6d3a8, #6b5536 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="bosque"] .r1 {
+  border-radius: 34px 12px 28px 16px / 28px 14px 34px 12px;
+}
+:root[data-theme="bosque"] .r2 {
+  border-radius: 12px 32px 16px 30px / 16px 28px 12px 34px;
+}
+:root[data-theme="bosque"] .r1::after {
+  right: 14px;
+  top: 10px;
+}
+:root[data-theme="bosque"] .r2::after {
+  left: 14px;
+  bottom: 10px;
+}
+:root[data-theme="bosque"] .ttl {
+  font-family: "Uncial Antiqua", Georgia, serif;
+  font-weight: 400;
+}
+:root[data-theme="bosque"] .num {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 800;
+}
+:root[data-theme="bosque"] .b {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+:root[data-theme="bosque"] .b:focus-visible {
+  outline: 3px solid #f0d27a;
+  outline-offset: 2px;
+}
+:root[data-theme="bosque"] .plank {
+  position: relative;
+  cursor: pointer;
+  font: inherit;
+  color: #f6ead2;
+  border: 1px solid #24170c;
+  border-radius: 6px 16px 6px 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 225, 170, 0.1), transparent 45%),
+    repeating-linear-gradient(91deg, #4a3220 0 3px, #563b26 3px 8px, #4c3322 8px 13px, #5a3e28 13px 15px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+:root[data-theme="bosque"] .plank:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+:root[data-theme="bosque"] .plank:active {
+  transform: translateY(1px);
+}
+:root[data-theme="bosque"] .plank:focus-visible {
+  outline: 3px solid #f0d27a;
+  outline-offset: 2px;
+}
+:root[data-theme="bosque"] .nail {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e6d3a8, #6b5536 70%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="bosque"] .thorn {
+  border-color: #4a1410;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 180, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 18px rgba(160, 40, 30, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="bosque"] .sprout {
+  border-color: #1f3a18;
+  box-shadow:
+    inset 0 1px 0 rgba(220, 255, 200, 0.22),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 18px rgba(143, 191, 106, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="bosque"] .logbtn .logwrap {
+  transition: transform 0.25s ease;
+}
+:root[data-theme="bosque"] .logbtn .logsvg {
+  transition: filter 0.25s ease;
+}
+:root[data-theme="bosque"] .logbtn:hover .logwrap {
+  transform: translateY(-3px);
+}
+:root[data-theme="bosque"] .logbtn:hover .logsvg {
+  filter: drop-shadow(0 0 8px rgba(240, 210, 122, 0.55));
+}
+:root[data-theme="bosque"] .sh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  min-height: 30px;
+}
+:root[data-theme="bosque"] .sh h2 {
+  margin: 0;
+  font-family: "Uncial Antiqua", Georgia, serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #f6f2dc;
+  white-space: nowrap;
+}
+:root[data-theme="bosque"] .sh .ln {
+  flex: 1;
+  height: 2px;
+  min-width: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7a5534, rgba(122, 85, 52, 0));
+}
+:root[data-theme="bosque"] .rest {
+  position: relative;
+  cursor: pointer;
+  font: inherit;
+  color: #f6f2dc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 6px 20px 6px 20px;
+  border: 1px solid var(--rc);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.28)), #1a2618;
+  text-align: left;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+:root[data-theme="bosque"] .rest:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 0 12px var(--rg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+:root[data-theme="bosque"] .rest:focus-visible {
+  outline: 3px solid #f0d27a;
+  outline-offset: 2px;
+}
+:root[data-theme="bosque"] .rest .ic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.4));
+  border: 1px solid var(--rc);
+}
+:root[data-theme="bosque"] .rest b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+:root[data-theme="bosque"] .rest small {
+  display: block;
+  font-size: 12px;
+  color: #b9c4a8;
+  line-height: 1.2;
+}
+:root[data-theme="bosque"] .lvl {
+  --rc: #c8f5a0;
+  --rg: rgba(200, 245, 160, 0.45);
+  background: linear-gradient(180deg, rgba(200, 245, 160, 0.18), rgba(0, 0, 0, 0.2)), #2e4a26;
+}
+:root[data-theme="bosque"] .tk {
+  font-family: "Alegreya", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme="bosque"] .tk strong:not(.num),
+:root[data-theme="bosque"] .tk b,
+:root[data-theme="bosque"] .leaftag > span,
+:root[data-theme="bosque"] .chip,
+:root[data-theme="bosque"] .plank,
+:root[data-theme="bosque"] .rest b,
+:root[data-theme="bosque"] .tk label {
+  font-family: "Fondamento", "Alegreya", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+:root[data-theme="bosque"] .tk strong:not(.num) {
+  font-size: 1.04em;
+  color: #f7f1d8;
+}
+:root[data-theme="bosque"] .rest b {
+  font-size: 16px;
+}
+:root[data-theme="bosque"] .tk .soft,
+:root[data-theme="bosque"] .rest small {
+  font-style: italic;
+}
+:root[data-theme="bosque"] .board {
+  clip-path: polygon(
+    0 9%,
+    1.2% 0,
+    62% 3%,
+    97.5% 0,
+    100% 14%,
+    99.2% 52%,
+    100% 86%,
+    98% 100%,
+    40% 97%,
+    2.4% 100%,
+    0 88%,
+    0.8% 50%
+  );
+}
+:root[data-theme="bosque"] .boardwrap {
+  position: relative;
+}
+:root[data-theme="bosque"] .boardwrap::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 5px;
+  bottom: -5px;
+  background: rgba(0, 0, 0, 0.55);
+  clip-path: polygon(
+    0 9%,
+    1.2% 0,
+    62% 3%,
+    97.5% 0,
+    100% 14%,
+    99.2% 52%,
+    100% 86%,
+    98% 100%,
+    40% 97%,
+    2.4% 100%,
+    0 88%,
+    0.8% 50%
+  );
+  filter: blur(3px);
+}
+:root[data-theme="bosque"] .boardwrap > button {
+  position: relative;
+}
+:root[data-theme="bosque"] .tray2 {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  row-gap: 12px;
+  column-gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px 26px 12px 24px / 22px 14px 26px 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.18));
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(216, 181, 106, 0.16);
+}
+:root[data-theme="bosque"] .tray2 .lb {
+  font-family: "Fondamento", Georgia, serif;
+  font-size: 15px;
+  color: #e8dcb8;
+}
+:root[data-theme="bosque"] .circ {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px 2px 4px;
+  border-right: 1px solid rgba(216, 181, 106, 0.18);
+}
+:root[data-theme="bosque"] .circ:last-child {
+  border-right: none;
+}
+:root[data-theme="bosque"] .circ .n {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #d8c79c;
+  margin-right: 3px;
+}
+:root[data-theme="bosque"] .cv {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+:root[data-theme="bosque"] .cv-tl {
+  left: -14px;
+  top: -14px;
+}
+:root[data-theme="bosque"] .cv-tr {
+  right: -14px;
+  top: -14px;
+  transform: scaleX(-1);
+}
+:root[data-theme="bosque"] .cv-bl {
+  left: -14px;
+  bottom: -14px;
+  transform: scaleY(-1);
+}
+:root[data-theme="bosque"] .cv-br {
+  right: -14px;
+  bottom: -14px;
+  transform: scale(-1, -1);
+}
+:root[data-theme="bosque"] .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+:root[data-theme="bosque"] .logbtn:hover .logwrap {
+  transform: translateY(-3px);
+}
+:root[data-theme="bosque"] .logbtn:hover .logsvg {
+  filter: drop-shadow(0 0 8px rgba(240, 210, 122, 0.55));
+}
+:root[data-motion="reduce"][data-theme="bosque"] .logbtn:hover .logwrap {
+  transform: none;
+}
+
+:root[data-theme="bosque"] .leaftag {
+  position: relative;
+  color: #eef0e2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px 0 30px;
+  border-radius: 4px 20px 4px 20px;
+  border: 1px solid #4a5a3c;
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.2), rgba(20, 32, 18, 0.6) 45%);
+  text-align: left;
+  font-size: 15px;
+  transition: background 0.15s;
+}
+:root[data-theme="bosque"] .leaftag:hover {
+  background: linear-gradient(90deg, rgba(143, 191, 106, 0.32), rgba(20, 32, 18, 0.6) 55%);
+}
+:root[data-theme="bosque"] .leaftag:focus-within {
+  outline: 3px solid #f0d27a;
+  outline-offset: 2px;
+}
+:root[data-theme="bosque"] .leaftag .b:focus-visible {
+  outline: none;
+}

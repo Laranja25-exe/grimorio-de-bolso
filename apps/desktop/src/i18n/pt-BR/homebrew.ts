@@ -1,0 +1,50 @@
+export const homebrewText = {
+  title: "Homebrew e ajustes manuais",
+  intro:
+    "Tudo aqui fica fora das regras oficiais e aparece marcado como Homebrew ou Ajuste manual na explicação de cada valor.",
+  // efeitos
+  effects: "Efeitos",
+  effectTarget: "Valor afetado",
+  effectValue: "Bônus (negativo = penalidade)",
+  addEffect: "Adicionar efeito",
+  removeEffect: (n: number) => `Remover o efeito ${n}`,
+  noEffects: "Sem efeito numérico.",
+  speedHint: "Deslocamento em metros, de 1,5 em 1,5.",
+  invalidEffect:
+    "Efeito inválido: escolha o valor afetado e um número diferente de zero (deslocamento de 1,5 em 1,5 m).",
+  // características
+  featuresTitle: "Características Homebrew",
+  featuresEmpty: "Nenhuma característica Homebrew.",
+  featureName: "Nome",
+  featureDescription: "Descrição",
+  featureUses: "Usos (vazio = sem usos)",
+  featureRecovery: "Recupera no",
+  recovery: { short: "descanso curto ou longo", long: "descanso longo" },
+  addFeature: "Adicionar característica",
+  featureAdded: (name: string) => `${name}: característica Homebrew adicionada.`,
+  featureRemoved: (name: string) => `${name}: característica Homebrew removida.`,
+  removeFeature: (name: string) => `Remover ${name}`,
+  usesLine: (max: number, recovery: "short" | "long") =>
+    `${max} ${max === 1 ? "uso" : "usos"} por ${recovery === "short" ? "descanso curto ou longo" : "descanso longo"} (em Recursos)`,
+  invalidFeature: "Dê um nome à característica; usos de 1 a 99.",
+  // ajustes
+  adjustmentsTitle: "Bônus e penalidades manuais",
+  adjustmentsEmpty: "Nenhum ajuste manual.",
+  adjustmentNote: "Motivo (opcional)",
+  addAdjustment: "Adicionar ajuste",
+  adjustmentAdded: "Ajuste manual adicionado.",
+  adjustmentRemoved: "Ajuste manual removido.",
+  removeAdjustment: (label: string) => `Remover o ajuste em ${label}`,
+  // sobrescrita
+  overridesTitle: "Sobrescrever valores calculados",
+  overridesHint: "O app continua calculando o valor oficial e avisa a diferença. Voltar ao cálculo desfaz.",
+  overrideInput: (label: string) => `Novo valor de ${label}`,
+  overrideApply: (label: string) => `Sobrescrever ${label}`,
+  overrideUndo: (label: string) => `Voltar ao cálculo de ${label}`,
+  overrideSet: (label: string, v: string) => `${label}: ${v} (Ajuste manual).`,
+  overrideCleared: (label: string) => `${label}: de volta ao cálculo oficial.`,
+  official: (v: string) => `oficial: ${v}`,
+  overridden: (v: string, official: string) => `${v} (Ajuste manual) — oficial: ${official}`,
+  invalidOverride: "Valor inválido.",
+  warnings: "Avisos",
+};

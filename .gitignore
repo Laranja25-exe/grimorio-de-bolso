@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+coverage/
+.vite/
+# PDFs de livros nunca entram no repositório (ADR-001, D-02)
+*.pdf
+__pycache__/

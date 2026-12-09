@@ -1,0 +1,117 @@
+# Gera o instalador do Grimório de Bolso para Windows (marco M8).
+# - Em todo push/PR: verificações completas (TypeScript + Rust) e o instalador como artefato do build.
+# - Em uma tag "v*" (ex.: v0.1.0): além disso, publica uma Release com o instalador .exe.
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # necessário somente para publicar a Release nas tags
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # versão lida de "packageManager" no package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Verificações TypeScript (tipos, lint, formatação, testes)
+        run: pnpm check
+
+      - name: Testes e lint do Rust
+        working-directory: apps/desktop/src-tauri
+        run: |
+          cargo test --locked
+          cargo clippy --locked --all-targets -- -D warnings
+
+      # M30: com a chave do projeto nos segredos, o instalador sai assinado (arquivo .sig ao lado),
+      # e o app só aceita atualizar com instaladores assinados. Sem a chave, sai sem assinatura.
+      # O Tauri pede a chave pública em plugins.updater para gerar o .sig (é a mesma de update.rs).
+      - name: Gerar instalador (NSIS)
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # M32: o OpenSSL embutido (SQLCipher) é compilado com o Perl completo (Strawberry) do runner;
+          # o Perl do Git Bash não tem os módulos que o Configure do OpenSSL usa.
+          OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
+        shell: bash
+        run: |
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            pnpm --filter @dnd/desktop tauri build --config '{"bundle":{"createUpdaterArtifacts":true},"plugins":{"updater":{"pubkey":"dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNEMDFDN0FDNkUxMTI1MEUKUldRT0pSRnVyTWNCUFcwbEtvMDFvVjc0akxmTER6cmZlM29UejJBVFJMaGNxRnFPUHhuWGYzZysK","endpoints":[]}}}'
+          else
+            echo "::warning::Sem a chave de assinatura nos segredos: o instalador sai sem .sig e o app não aceitará atualizar com ele."
+            pnpm --filter @dnd/desktop tauri build
+          fi
+
+      # M31 (pendência B-03): medição real no Windows a cada build — abertura e memória do app
+      # (com o WebView2) e custo do motor de regras. Resultado no resumo da execução.
+      - name: Medir desempenho no Windows
+        shell: pwsh
+        run: |
+          pwsh tests/perf/measure-app.ps1 -Exe apps/desktop/src-tauri/target/release/dnd-companion.exe -Out perf-app.json -Runs 3
+          pnpm perf:engine perf-engine.json
+          $app = Get-Content perf-app.json -Raw | ConvertFrom-Json
+          $eng = Get-Content perf-engine.json -Raw | ConvertFrom-Json
+          $lines = @("## Desempenho no Windows", "", "$($app.os) · $($app.cpu) · $($app.ramGB) GB", "",
+            "| Rodada | Abrir até a 1ª tela (ms) | Memória total (MB) | Memória privada (MB) | Processos |",
+            "| --- | --- | --- | --- | --- |")
+          foreach ($r in $app.runs) {
+            $lines += "| $($r.run) | $($r.processToReadyMs) | $($r.workingSetMB) | $($r.privateMB) | $($r.processes) |"
+          }
+          $lines += ""
+          $lines += "Motor: ficha Druida 5/Guerreiro 3 recalculada em $($eng.deriveSheet.medianMs) ms (mediana), $($eng.deriveSheet.p95Ms) ms (p95)."
+          $lines -join "`n" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+
+      - name: Guardar a medição
+        uses: actions/upload-artifact@v4
+        with:
+          name: desempenho-windows
+          path: |
+            perf-app.json
+            perf-engine.json
+
+      - name: Guardar o instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: dnd-companion-windows-instalador
+          path: |
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe.sig
+          if-no-files-found: error
+
+      - name: Publicar Release (somente em tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe.sig
+          draft: true
+          generate_release_notes: true

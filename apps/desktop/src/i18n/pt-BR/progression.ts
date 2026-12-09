@@ -1,0 +1,115 @@
+export const progressionText = {
+  levelUp: "Subir de nível",
+  levelDown: "Voltar um nível",
+  levelDownClass: (cls: string) => `Voltar um nível de ${cls}`,
+  downBodyClass: (cls: string, level: number) =>
+    level === 1
+      ? `${cls} sai da ficha (era o único nível nessa classe). As escolhas e os PV desse nível são desfeitos; a versão atual fica guardada no histórico.`
+      : `${cls} volta para o nível ${level - 1}. As escolhas e os PV desse nível são desfeitos; a versão atual fica guardada no histórico.`,
+  title: (name: string, from: number, to: number) => `${name}: nível ${from} → ${to}`,
+  stepOf: (current: number, target: number) => `Subindo até o nível ${target} (agora: ${current})`,
+  gainsTitle: "O que você ganha",
+  gainsTitleClass: (cls: string, from: number, to: number) =>
+    from === 0
+      ? `O que você ganha: ${cls} nível 1 (nova classe)`
+      : `O que você ganha: ${cls} ${from} → ${to}`,
+  whichClass: "Em qual classe subir",
+  classStep: (cls: string, from: number, to: number) => `${cls} ${from} → ${to}`,
+  newClass: "Nova classe (multiclasse)",
+  newClassLabel: "Nova classe",
+  notAllowed: "pré-requisito não atendido",
+  multiclassRule:
+    "Multiclasse: é preciso 13 no atributo principal da nova classe e de todas as atuais. Os PV de nível 1 máximos só valem para a primeira classe.",
+  prerequisitesOk: (list: string) => `Pré-requisitos atendidos — ${list}.`,
+  multiclassProfs: (list: string) => `Proficiências da multiclasse: ${list}.`,
+  multiclassNoProfs: "Esta classe não dá proficiências na multiclasse.",
+  multiclassChoices: "Há escolhas de proficiência da multiclasse abaixo.",
+  noSaves: "Resistências continuam só as da primeira classe.",
+  armorNames: {
+    "light-armor": "armadura leve",
+    "medium-armor": "armadura média",
+    "heavy-armor": "armadura pesada",
+    shields: "escudos",
+  },
+  weaponCategories: { simple: "armas simples", martial: "armas marciais" },
+  noFeatures: "Nenhuma característica nova de classe neste nível.",
+  subclassFeature: (sub: string) => `de ${sub}`,
+  pendingNote: "efeito ainda não aplicado",
+  improvement2014: "Incremento no Valor de Habilidade: +2 em um atributo ou +1 em dois (máximo 20).",
+  featsOffHint:
+    "No LdJ 2014, trocar o Incremento por um talento é regra opcional (o mestre decide). Marque acima para escolher um talento neste nível.",
+  improvement2014Feats:
+    "Incremento no Valor de Habilidade ou um talento (regra opcional ligada nesta ficha).",
+  improvement2024:
+    "Aumento no Valor de Atributo: um talento (o próprio Aumento no Valor de Atributo ou outro).",
+  proficiency: (before: number, after: number) => `Bônus de proficiência: +${before} → +${after}`,
+  subclassTitle: (label: string) => `Escolha: ${label}`,
+  hpTitle: "Pontos de vida deste nível",
+  hpFixed: (value: number) => `Valor fixo: ${value}`,
+  hpRoll: (die: number) => `Rolar 1d${die}`,
+  hpRollButton: "Rolar",
+  hpRolled: (value: number) => `Resultado: ${value}`,
+  hpManual: (die: number) => `Digitar o resultado de um dado físico (1 a ${die})`,
+  hpManualLabel: "Resultado do dado",
+  hpSum: (die: number, con: number) =>
+    `${die} + modificador de Constituição (${con >= 0 ? "+" : ""}${con}) = ${die + con} PV`,
+  choicesTitle: "Escolhas deste nível",
+  spellsTitle: "Magias",
+  noChoices: "Este nível não pede escolhas.",
+  previewTitle: "Prévia da ficha",
+  previewHead: ["Valor", "Agora", "Depois"] as const,
+  rows: {
+    level: "Nível",
+    hp: "PV máximos",
+    pb: "Bônus de proficiência",
+    ac: "Classe de Armadura",
+    initiative: "Iniciativa",
+    speed: "Deslocamento",
+  },
+  save: (label: string) => `Resistência de ${label}`,
+  missingTitle: "Antes de confirmar",
+  confirm: (to: number) => `Confirmar: subir para o nível ${to}`,
+  cancel: "Cancelar",
+  done: (name: string, level: number) => `${name} subiu para o nível ${level}.`,
+  maxLevel: "O personagem já está no nível 20.",
+  downTitle: (name: string, from: number) => `Voltar ${name} para o nível ${from - 1}?`,
+  downBody: (from: number) =>
+    `As escolhas e os PV do nível ${from} serão desfeitos. A versão atual fica guardada no histórico do personagem.`,
+  downDone: (name: string, level: number) => `${name} voltou para o nível ${level}.`,
+  increaseLabel: (ability: string) => `Aumentar ${ability}`,
+  decreaseLabel: (ability: string) => `Diminuir ${ability}`,
+  increasePoints: (used: number, total: number) => `${used} de ${total} pontos`,
+  // Progressão por marco ou XP
+  progressionTitle: "Progressão",
+  featsRule:
+    "Usar talentos no lugar do Incremento no Valor de Habilidade (regra opcional do LdJ 2014; o mestre decide)",
+  featsOn: "Regra opcional de talentos ligada. Os Incrementos já escolhidos foram mantidos.",
+  featsOff: "Regra opcional de talentos desligada.",
+  featsTitle: "Talentos (regra opcional do LdJ 2014)",
+  featsHint:
+    "Em cada nível de Incremento, escolha o próprio Incremento ou um talento. O resumo é do app, não o texto do livro; o que não for número fica para aplicar na mesa.",
+  featNone: "Escolha…",
+  featNoSummary: "Sem resumo no app; veja o texto do livro na aba Características.",
+  featPartial: "(parte do efeito fica para a mesa)",
+  featsSave: "Salvar talentos",
+  featsSaved: "Talentos salvos.",
+  modeMilestone: "Por marco (o mestre avisa quando subir)",
+  modeXp: "Por pontos de experiência (XP)",
+  modeSaved: (mode: "milestone" | "xp") =>
+    mode === "xp" ? "Progressão por XP ativada." : "Progressão por marco ativada.",
+  xpCurrent: (xp: string) => `XP: ${xp}`,
+  xpNext: (level: number, need: string, missing: string) => `Nível ${level}: ${need} XP (faltam ${missing})`,
+  xpMax: "Nível máximo alcançado.",
+  xpAdd: "Adicionar XP",
+  xpAddHelp: "Use um número negativo para corrigir.",
+  xpAddButton: "Adicionar",
+  xpSaved: (xp: string) => `XP atualizado: ${xp}.`,
+  xpInvalid: "Digite um número inteiro.",
+  xpCanLevel: (level: number) => `O XP já permite subir até o nível ${level}.`,
+  xpAbove: (level: number, need: string) =>
+    `Ajuste manual: o nível ${level} exige ${need} XP, e o personagem tem menos que isso.`,
+  manualTitle: "Ajuste manual de nível",
+  manualBody: (need: string, has: string) =>
+    `O XP do personagem (${has}) não alcança o próximo nível (${need}). Subir assim é um ajuste manual e fica marcado no histórico.`,
+  manualConfirm: "O mestre autorizou subir de nível mesmo assim",
+} as const;

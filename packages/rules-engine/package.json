@@ -1,0 +1,20 @@
+{
+  "name": "@dnd/rules-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Motor de regras do Grimório de Bolso — TypeScript puro, sem I/O e sem interface.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dnd/content-schema": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@dnd/content-srd": "workspace:*"
+  }
+}

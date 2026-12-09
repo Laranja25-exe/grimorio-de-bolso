@@ -1,0 +1,7 @@
+# Mesma quebra de linha (LF) em todos os sistemas: evita que o checkout no Windows
+# converta para CRLF e quebre a verificação de formatação (Prettier) e os hashes de teste.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary
